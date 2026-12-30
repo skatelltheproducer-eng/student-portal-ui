@@ -7,8 +7,16 @@ const editProfileBtn = document.getElementById("editProfileBtn");
 
 const PROFILE_KEY = "studentPortalProfile";
 const PHOTO_KEY = "studentPortalPhoto";
+const FALLBACK_AVATAR =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="300" viewBox="0 0 240 300">' +
+      '<rect width="240" height="300" fill="#a8c7ec"/>' +
+      '<circle cx="120" cy="105" r="46" fill="#eef4fb"/>' +
+      '<path d="M35 280c10-58 48-92 85-92s75 34 85 92z" fill="#eef4fb"/>' +
+    "</svg>"
+  );
 
-// --- Helper: sync name across sidebar, header, and photo card ---
 function syncName(name) {
   const displayName = name || "STUDENT";
   document.getElementById("cardName").textContent = displayName;
@@ -16,18 +24,27 @@ function syncName(name) {
   document.getElementById("welcomeText").textContent = `Welcome, ${displayName}`;
 }
 
-// --- 1. Load saved profile & photo when the page opens ---
+studentPhoto.addEventListener("error", () => {
+  if (studentPhoto.src !== FALLBACK_AVATAR) {
+    studentPhoto.src = FALLBACK_AVATAR;
+  }
+});
+
 function loadSavedData() {
   const savedProfile = localStorage.getItem(PROFILE_KEY);
   if (savedProfile) {
-    const data = JSON.parse(savedProfile);
-    document.querySelectorAll("#infoTable dd[data-field]").forEach((dd) => {
-      const key = dd.dataset.field;
-      if (key in data) {
-        dd.textContent = data[key];
-      }
-    });
-    if (data.name) syncName(data.name);
+    try {
+      const data = JSON.parse(savedProfile);
+      document.querySelectorAll("#infoTable dd[data-field]").forEach((dd) => {
+        const key = dd.dataset.field;
+        if (key in data) {
+          dd.textContent = data[key];
+        }
+      });
+      if (data.name) syncName(data.name);
+    } catch (err) {
+      localStorage.removeItem(PROFILE_KEY);
+    }
   }
 
   const savedPhoto = localStorage.getItem(PHOTO_KEY);
@@ -38,7 +55,6 @@ function loadSavedData() {
 
 loadSavedData();
 
-// --- 2. Sidebar toggle & navigation ---
 toggleSidebar.addEventListener("click", () => {
   sidebar.classList.toggle("collapsed");
 });
@@ -56,7 +72,6 @@ document.querySelectorAll("[data-section], [data-jump]").forEach((el) => {
   });
 });
 
-// --- 3. Save uploaded photo to localStorage ---
 photoInput.addEventListener("change", (e) => {
   const file = e.target.files?.[0];
   if (!file) return;
@@ -73,7 +88,6 @@ photoInput.addEventListener("change", (e) => {
   reader.readAsDataURL(file);
 });
 
-// --- 4. Save edited profile fields to localStorage ---
 let editing = false;
 editProfileBtn.addEventListener("click", () => {
   const fields = document.querySelectorAll("#infoTable dd[data-field]");
