@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Portal - Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-profile">
+        <div class="crest">DEMO</div>
+        <div class="sidebar-user">
+          <strong id="sidebarName">ALEXANDER SAMPLE</strong>
+          <small id="sidebarStage">Y2S1</small>
+        </div>
+      </div>
+
+      <div class="nav-group-title">MAIN NAVIGATION</div>
+      <nav class="nav-list" id="mainNav">
+        <button class="nav-item active" data-section="Dashboard">Dashboard</button>
+        <button class="nav-item" data-section="Financials">Financials</button>
+        <button class="nav-item" data-section="Academics">Academics</button>
+        <button class="nav-item" data-section="Accommodation">Accommodation</button>
+        <button class="nav-item" data-section="Resit Exams">Resit Exams</button>
+        <button class="nav-item" data-section="Help Desk">Help Desk</button>
+        <button class="nav-item" data-section="Downloads">Downloads</button>
+        <button class="nav-item" data-section="Student Requests">Student Requests</button>
+      </nav>
+
+      <div class="nav-group-title">PERIODIC ACTIVITIES</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-section="Lecturers Evaluation">Lecturers Evaluation</button>
+      </nav>
+
+      <div class="nav-group-title">SYSTEM</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-section="Settings">Settings</button>
+      </nav>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="brand"><strong>DEMO</strong> Students Portal</span>
+          <button class="menu-btn" id="toggleSidebar" aria-label="Toggle navigation">☰</button>
+        </div>
+        <div class="topbar-right">
+          <span id="welcomeText">Welcome, ALEXANDER SAMPLE</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-header">
+          <h1 id="pageTitle">Dashboard</h1>
+          <div class="breadcrumb">Dashboard &nbsp; ../build/Dashboard</div>
+        </div>
+
+        <section class="kpi-grid">
+          <article class="kpi-card amber">
+            <div class="kpi-body">
+              <div class="kpi-label">TOTAL BILLED:</div>
+              <div class="kpi-value">Ksh. 94,455.33</div>
+            </div>
+            <a href="#financials" class="kpi-footer" data-jump="Financials">View Details →</a>
+          </article>
+
+          <article class="kpi-card green">
+            <div class="kpi-body">
+              <div class="kpi-label">TOTAL PAID:</div>
+              <div class="kpi-value">Ksh. 94,458.32</div>
+            </div>
+            <a href="#financials" class="kpi-footer" data-jump="Financials">View Details →</a>
+          </article>
+
+          <article class="kpi-card cyan">
+            <div class="kpi-body">
+              <div class="kpi-label">BALANCE:</div>
+              <div class="kpi-value">Ksh. -2.99</div>
+            </div>
+            <a href="#financials" class="kpi-footer" data-jump="Financials">View Details →</a>
+          </article>
+        </section>
+
+        <section class="detail-grid" id="dashboardGrid">
+          <article class="panel photo-panel">
+            <div class="panel-header">
+              <h2>Student ID Photo</h2>
+            </div>
+            <div class="photo-body">
+              <div class="photo-frame">
+                <img id="studentPhoto" src="assets/avatar-placeholder.svg" alt="Student portrait placeholder" />
+              </div>
+              <label class="btn-green">
+                Update Photo
+                <input type="file" id="photoInput" accept="image/*" hidden />
+              </label>
+              <div class="student-name" id="cardName">ALEXANDER SAMPLE</div>
+              <div class="programme-block">
+                <div class="programme-title">Programme</div>
+                <div class="programme-value">DEMO-1 - BACHELOR OF SCIENCE (SAMPLE)</div>
+              </div>
+              <div class="stage-row">
+                <span>My Stage</span>
+                <span class="stage-badge">Y2S1</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel info-panel">
+            <div class="panel-header">
+              <h2>Personal Information</h2>
+              <button class="link-amber" id="editProfileBtn" type="button">Update Profile</button>
+            </div>
+            <dl class="info-table" id="infoTable">
+              <div><dt>Admission No:</dt><dd data-field="adm">DEMO/AR/00001/25</dd></div>
+              <div><dt>ID/ Passport:</dt><dd data-field="idNo">00000000</dd></div>
+              <div><dt>Full Name:</dt><dd data-field="name">ALEXANDER SAMPLE</dd></div>
+              <div><dt>Gender:</dt><dd data-field="gender">Male</dd></div>
+              <div><dt>Date of Birth:</dt><dd data-field="dob">01/01/05</dd></div>
+              <div><dt>Phone Number:</dt><dd data-field="phone">0700000000</dd></div>
+              <div><dt>Email Address:</dt><dd data-field="email">demo.student@example.com</dd></div>
+              <div><dt>Postal Address:</dt><dd data-field="postal"></dd></div>
+              <div><dt>School Email:</dt><dd data-field="schoolEmail"></dd></div>
+              <div><dt>School Email Password:</dt><dd data-field="schoolPass"></dd></div>
+            </dl>
+          </article>
+        </section>
+      </main>
+
+      <footer class="footer">
+        All Rights reserved © 2026. Demo UI Template.
+      </footer>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
