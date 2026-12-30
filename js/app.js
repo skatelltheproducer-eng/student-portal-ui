@@ -18,10 +18,14 @@ const FALLBACK_AVATAR =
   );
 
 function syncName(name) {
-  const displayName = name || "STUDENT";
-  document.getElementById("cardName").textContent = displayName;
-  document.getElementById("sidebarName").textContent = displayName;
-  document.getElementById("welcomeText").textContent = `Welcome, ${displayName}`;
+  const displayName = (name || "").trim() || "STUDENT";
+  const cardName = document.getElementById("cardName");
+  const sidebarName = document.getElementById("sidebarName");
+  const welcomeText = document.getElementById("welcomeText");
+
+  if (cardName) cardName.textContent = displayName;
+  if (sidebarName) sidebarName.textContent = displayName;
+  if (welcomeText) welcomeText.textContent = `Welcome, ${displayName}`;
 }
 
 studentPhoto.addEventListener("error", () => {
@@ -41,10 +45,13 @@ function loadSavedData() {
           dd.textContent = data[key];
         }
       });
-      if (data.name) syncName(data.name);
+      syncName(data.name);
     } catch (err) {
       localStorage.removeItem(PROFILE_KEY);
     }
+  } else {
+    const initialName = document.querySelector('[data-field="name"]')?.textContent;
+    syncName(initialName);
   }
 
   const savedPhoto = localStorage.getItem(PHOTO_KEY);
