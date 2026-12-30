@@ -4,6 +4,9 @@ const pageTitle = document.getElementById("pageTitle");
 const photoInput = document.getElementById("photoInput");
 const studentPhoto = document.getElementById("studentPhoto");
 const editProfileBtn = document.getElementById("editProfileBtn");
+const programmeEl = document.getElementById("programmeValue");
+const stageEl = document.getElementById("stageValue");
+const sidebarStageEl = document.getElementById("sidebarStage");
 
 const PROFILE_KEY = "studentPortalProfile";
 const PHOTO_KEY = "studentPortalPhoto";
@@ -28,6 +31,17 @@ function syncName(name) {
   if (welcomeText) welcomeText.textContent = `Welcome, ${displayName}`;
 }
 
+function syncStage(stage) {
+  const displayStage = (stage || "").trim() || "Y2S1";
+  if (stageEl) stageEl.textContent = displayStage;
+  if (sidebarStageEl) sidebarStageEl.textContent = displayStage;
+}
+
+function syncProgramme(programme) {
+  const displayProgramme = (programme || "").trim() || "DEMO-1 - BACHELOR OF SCIENCE (SAMPLE)";
+  if (programmeEl) programmeEl.textContent = displayProgramme;
+}
+
 studentPhoto.addEventListener("error", () => {
   if (studentPhoto.src !== FALLBACK_AVATAR) {
     studentPhoto.src = FALLBACK_AVATAR;
@@ -46,12 +60,16 @@ function loadSavedData() {
         }
       });
       syncName(data.name);
+      syncProgramme(data.programme);
+      syncStage(data.stage);
     } catch (err) {
       localStorage.removeItem(PROFILE_KEY);
     }
   } else {
     const initialName = document.querySelector('[data-field="name"]')?.textContent;
     syncName(initialName);
+    syncProgramme(programmeEl?.textContent);
+    syncStage(stageEl?.textContent);
   }
 
   const savedPhoto = localStorage.getItem(PHOTO_KEY);
@@ -98,6 +116,7 @@ photoInput.addEventListener("change", (e) => {
 let editing = false;
 editProfileBtn.addEventListener("click", () => {
   const fields = document.querySelectorAll("#infoTable dd[data-field]");
+  const extraEditable = [programmeEl, stageEl].filter(Boolean);
   editing = !editing;
   editProfileBtn.textContent = editing ? "Save Profile" : "Update Profile";
 
@@ -106,12 +125,23 @@ editProfileBtn.addEventListener("click", () => {
     dd.style.background = editing ? "#fffdf5" : "transparent";
   });
 
+  extraEditable.forEach((el) => {
+    el.contentEditable = editing ? "true" : "false";
+    el.style.outline = editing ? "1px dashed #d98f00" : "none";
+    el.style.background = editing ? "#fffdf5" : "transparent";
+  });
+
   if (!editing) {
     const data = {};
     fields.forEach((dd) => {
       data[dd.dataset.field] = dd.textContent.trim();
     });
+    data.programme = programmeEl ? programmeEl.textContent.trim() : "";
+    data.stage = stageEl ? stageEl.textContent.trim() : "";
+
     localStorage.setItem(PROFILE_KEY, JSON.stringify(data));
     syncName(data.name);
+    syncProgramme(data.programme);
+    syncStage(data.stage);
   }
 });
